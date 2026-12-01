@@ -39,6 +39,22 @@ async function mediaExists(id) {
   return result.rows.length > 0;
 }
 
+/**
+ * @openapi
+ * /api/reviews:
+ *   get:
+ *     tags: [Reviews]
+ *     summary: Liste tous les avis
+ *     responses:
+ *       200:
+ *         description: Liste des avis
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Review'
+ */
 // GET /api/reviews : liste
 router.get('/', async (req, res, next) => {
   try {
@@ -49,6 +65,30 @@ router.get('/', async (req, res, next) => {
   }
 });
 
+/**
+ * @openapi
+ * /api/reviews/{id}:
+ *   get:
+ *     tags: [Reviews]
+ *     summary: Détail d'un avis
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant de l'avis
+ *     responses:
+ *       200:
+ *         description: L'avis demandé
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Review'
+ *       400:
+ *         description: Identifiant invalide
+ *       404:
+ *         description: Avis introuvable
+ */
 // GET /api/reviews/:id : détail
 router.get('/:id', async (req, res, next) => {
   const id = parseId(req.params.id);
@@ -64,6 +104,34 @@ router.get('/:id', async (req, res, next) => {
   }
 });
 
+/**
+ * @openapi
+ * /api/reviews:
+ *   post:
+ *     tags: [Reviews]
+ *     summary: Crée un avis
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/ReviewInput'
+ *     responses:
+ *       201:
+ *         description: Avis créé
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Review'
+ *       400:
+ *         description: Données invalides (note hors 1-10, auteur manquant...)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       404:
+ *         description: Média introuvable
+ */
 // POST /api/reviews : création
 router.post('/', async (req, res, next) => {
   const errors = validateReview(req.body);
@@ -86,6 +154,36 @@ router.post('/', async (req, res, next) => {
   }
 });
 
+/**
+ * @openapi
+ * /api/reviews/{id}:
+ *   put:
+ *     tags: [Reviews]
+ *     summary: Modifie un avis
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant de l'avis
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/ReviewInput'
+ *     responses:
+ *       200:
+ *         description: Avis modifié
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Review'
+ *       400:
+ *         description: Données ou identifiant invalides
+ *       404:
+ *         description: Avis ou média introuvable
+ */
 // PUT /api/reviews/:id : modification
 router.put('/:id', async (req, res, next) => {
   const id = parseId(req.params.id);
@@ -115,6 +213,26 @@ router.put('/:id', async (req, res, next) => {
   }
 });
 
+/**
+ * @openapi
+ * /api/reviews/{id}:
+ *   delete:
+ *     tags: [Reviews]
+ *     summary: Supprime un avis
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant de l'avis
+ *     responses:
+ *       204:
+ *         description: Avis supprimé
+ *       400:
+ *         description: Identifiant invalide
+ *       404:
+ *         description: Avis introuvable
+ */
 // DELETE /api/reviews/:id : suppression
 router.delete('/:id', async (req, res, next) => {
   const id = parseId(req.params.id);
