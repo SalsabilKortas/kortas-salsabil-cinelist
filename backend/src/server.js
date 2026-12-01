@@ -3,6 +3,8 @@ import cors from 'cors';
 import pool, { initDb } from './db.js';
 import mediaRouter from './routes/media.js';
 import reviewsRouter from './routes/reviews.js';
+import swaggerUi from 'swagger-ui-express';
+import swaggerSpec from './swagger.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -19,6 +21,7 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use('/api/media', mediaRouter);
 app.use('/api/reviews', reviewsRouter);
 

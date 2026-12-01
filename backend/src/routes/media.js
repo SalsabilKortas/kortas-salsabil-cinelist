@@ -42,6 +42,22 @@ function validateMedia(body) {
   return errors;
 }
 
+/**
+ * @openapi
+ * /api/media:
+ *   get:
+ *     tags: [Media]
+ *     summary: Liste tous les médias
+ *     responses:
+ *       200:
+ *         description: Liste des médias
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Media'
+ */
 // GET /api/media : liste
 router.get('/', async (req, res, next) => {
   try {
@@ -52,6 +68,30 @@ router.get('/', async (req, res, next) => {
   }
 });
 
+/**
+ * @openapi
+ * /api/media/{id}:
+ *   get:
+ *     tags: [Media]
+ *     summary: Détail d'un média
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant du média
+ *     responses:
+ *       200:
+ *         description: Le média demandé
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Media'
+ *       400:
+ *         description: Identifiant invalide
+ *       404:
+ *         description: Média introuvable
+ */
 // GET /api/media/:id : détail
 router.get('/:id', async (req, res, next) => {
   const id = parseId(req.params.id);
@@ -67,6 +107,32 @@ router.get('/:id', async (req, res, next) => {
   }
 });
 
+/**
+ * @openapi
+ * /api/media/{id}/reviews:
+ *   get:
+ *     tags: [Media]
+ *     summary: Liste les avis d'un média
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant du média
+ *     responses:
+ *       200:
+ *         description: Avis du média
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Review'
+ *       400:
+ *         description: Identifiant invalide
+ *       404:
+ *         description: Média introuvable
+ */
 // GET /api/media/:id/reviews : avis d'un média
 router.get('/:id/reviews', async (req, res, next) => {
   const id = parseId(req.params.id);
@@ -86,6 +152,32 @@ router.get('/:id/reviews', async (req, res, next) => {
   }
 });
 
+/**
+ * @openapi
+ * /api/media:
+ *   post:
+ *     tags: [Media]
+ *     summary: Crée un média
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/MediaInput'
+ *     responses:
+ *       201:
+ *         description: Média créé
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Media'
+ *       400:
+ *         description: Données invalides
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ */
 // POST /api/media : création
 router.post('/', async (req, res, next) => {
   const errors = validateMedia(req.body);
@@ -105,6 +197,36 @@ router.post('/', async (req, res, next) => {
   }
 });
 
+/**
+ * @openapi
+ * /api/media/{id}:
+ *   put:
+ *     tags: [Media]
+ *     summary: Modifie un média
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant du média
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/MediaInput'
+ *     responses:
+ *       200:
+ *         description: Média modifié
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Media'
+ *       400:
+ *         description: Données ou identifiant invalides
+ *       404:
+ *         description: Média introuvable
+ */
 // PUT /api/media/:id : modification
 router.put('/:id', async (req, res, next) => {
   const id = parseId(req.params.id);
@@ -131,6 +253,26 @@ router.put('/:id', async (req, res, next) => {
   }
 });
 
+/**
+ * @openapi
+ * /api/media/{id}:
+ *   delete:
+ *     tags: [Media]
+ *     summary: Supprime un média (et ses avis)
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: integer }
+ *         description: Identifiant du média
+ *     responses:
+ *       204:
+ *         description: Média supprimé
+ *       400:
+ *         description: Identifiant invalide
+ *       404:
+ *         description: Média introuvable
+ */
 // DELETE /api/media/:id : suppression
 router.delete('/:id', async (req, res, next) => {
   const id = parseId(req.params.id);
