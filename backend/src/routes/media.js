@@ -1,6 +1,17 @@
 import { Router } from 'express';
 import pool from '../db.js';
 
+function toReview(row) {
+  return {
+    id: row.id,
+    mediaId: row.media_id,
+    author: row.author,
+    rating: row.rating,
+    comment: row.comment,
+    createdAt: row.created_at,
+  };
+}
+
 const router = Router();
 
 const TYPES = ['movie', 'series'];
@@ -51,6 +62,25 @@ router.get('/:id', async (req, res, next) => {
       return res.status(404).json({ message: 'Media not found' });
     }
     res.json(result.rows[0]);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// GET /api/media/:id/reviews : avis d'un média
+router.get('/:id/reviews', async (req, res, next) => {
+  const id = parseId(req.params.id);
+  if (!id) return res.status(400).json({ message: 'Invalid id' });
+  try {
+    const media = await pool.query('SELECT 1 FROM media WHERE id = $1', [id]);
+    if (media.rows.length === 0) {
+      return res.status(404).json({ message: 'Media not found' });
+    }
+    const result = await pool.query(
+      'SELECT * FROM reviews WHERE media_id = $1 ORDER BY id',
+      [id]
+    );
+    res.json(result.rows.map(toReview));
   } catch (err) {
     next(err);
   }
