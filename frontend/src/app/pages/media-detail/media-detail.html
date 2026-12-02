@@ -1,0 +1,27 @@
+<a routerLink="/media">← Retour à la liste</a>
+
+@if (error(); as message) {
+  <p class="error">{{ message }}</p>
+}
+
+@if (media(); as m) {
+  <h2>{{ m.title }}</h2>
+  <p>{{ m.type === 'movie' ? 'Film' : 'Série' }} · {{ m.genre ?? '—' }} · {{ m.year ?? '—' }} · {{ m.status }}</p>
+  <p>{{ m.synopsis ?? 'Pas de synopsis.' }}</p>
+
+  <h3>Avis ({{ reviews().length }})</h3>
+  @if (average(); as avg) {
+    <p>Moyenne : {{ avg | number: '1.1-1' }}/10</p>
+  }
+
+  @for (r of reviews(); track r.id) {
+    <div class="review">
+      <strong>{{ r.author }}</strong> · {{ r.rating | rating }}
+      <small>· {{ r.createdAt | date: 'dd/MM/yyyy' }}</small>
+      <p>{{ r.comment ?? '' }}</p>
+      <button type="button" (click)="onDeleteReview(r.id)">Supprimer</button>
+    </div>
+  } @empty {
+    <p>Aucun avis pour l'instant.</p>
+  }
+}
