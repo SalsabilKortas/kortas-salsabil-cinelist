@@ -1,0 +1,9 @@
+<article class="card">
+  <h3>{{ media.title }}</h3>
+  <p>{{ media.type === 'movie' ? 'Film' : 'Série' }} · {{ media.genre ?? '—' }} · {{ media.year ?? '—' }}</p>
+  <p class="status">{{ media.status }}</p>
+  <div class="actions">
+    <a [routerLink]="['/media', media.id]">Détails</a>
+    <button type="button" (click)="onRemove()">Supprimer</button>
+  </div>
+</article>
