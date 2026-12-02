@@ -1,0 +1,16 @@
+<h2>Mes films et séries ({{ mediaService.count() }})</h2>
+
+@if (mediaService.loading()) {
+  <p>Chargement...</p>
+}
+@if (mediaService.error(); as message) {
+  <p class="error">{{ message }}</p>
+}
+
+<div class="grid">
+  @for (m of mediaService.media(); track m.id) {
+    <app-media-card [media]="m" (remove)="onRemove($event)" />
+  } @empty {
+    <p>Aucun média pour l'instant.</p>
+  }
+</div>

@@ -1,17 +1,7 @@
-<h1>CineList</h1>
+<header class="header">
+  <a routerLink="/media" class="logo">🎬 CineList</a>
+</header>
 
-@if (mediaService.loading()) {
-  <p>Chargement...</p>
-}
-@if (mediaService.error(); as message) {
-  <p>{{ message }}</p>
-}
-
-<p>{{ mediaService.count() }} média(s)</p>
-<ul>
-  @for (m of mediaService.media(); track m.id) {
-    <li>{{ m.title }} ({{ m.year }})</li>
-  }
-</ul>
-
-<router-outlet />
+<main class="container">
+  <router-outlet />
+</main>

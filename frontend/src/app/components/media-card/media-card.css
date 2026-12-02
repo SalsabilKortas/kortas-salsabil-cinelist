@@ -1,0 +1,4 @@
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; background: #fff; }
+.card h3 { margin: 0 0 .5rem; }
+.status { font-size: .85rem; color: #666; }
+.actions { display: flex; gap: 1rem; align-items: center; }
