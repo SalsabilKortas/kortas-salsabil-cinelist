@@ -1,4 +1,5 @@
 <h2>Mes films et séries ({{ mediaService.count() }})</h2>
+<a routerLink="/media/new">+ Ajouter un média</a>
 
 @if (mediaService.loading()) {
   <p>Chargement...</p>

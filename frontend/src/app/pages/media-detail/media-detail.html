@@ -6,6 +6,7 @@
 
 @if (media(); as m) {
   <h2>{{ m.title }}</h2>
+  <a [routerLink]="['/media', m.id, 'edit']">Modifier</a>
   <p>{{ m.type === 'movie' ? 'Film' : 'Série' }} · {{ m.genre ?? '—' }} · {{ m.year ?? '—' }} · {{ m.status }}</p>
   <p>{{ m.synopsis ?? 'Pas de synopsis.' }}</p>
 
