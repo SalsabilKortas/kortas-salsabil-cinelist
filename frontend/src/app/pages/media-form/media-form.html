@@ -1,0 +1,58 @@
+<a routerLink="/media">← Retour à la liste</a>
+<h2>{{ editId() ? 'Modifier le média' : 'Ajouter un média' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label>
+    Titre *
+    <input type="text" formControlName="title" />
+  </label>
+  @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+    <p class="error">Le titre est obligatoire.</p>
+  }
+  @if (form.controls.title.hasError('maxlength')) {
+    <p class="error">200 caractères maximum.</p>
+  }
+
+  <label>
+    Type *
+    <select formControlName="type">
+      <option value="movie">Film</option>
+      <option value="series">Série</option>
+    </select>
+  </label>
+
+  <label>
+    Genre
+    <input type="text" formControlName="genre" />
+  </label>
+
+  <label>
+    Année
+    <input type="number" formControlName="year" />
+  </label>
+  @if (form.controls.year.hasError('invalidYear')) {
+    <p class="error">L'année doit être comprise entre 1888 et {{ currentYear }}.</p>
+  }
+
+  <label>
+    Synopsis
+    <textarea formControlName="synopsis" rows="4"></textarea>
+  </label>
+
+  <label>
+    Statut *
+    <select formControlName="status">
+      <option value="to_watch">À voir</option>
+      <option value="watching">En cours</option>
+      <option value="watched">Vu</option>
+    </select>
+  </label>
+
+  @if (serverError(); as message) {
+    <p class="error">{{ message }}</p>
+  }
+
+  <button type="submit" [disabled]="submitting()">
+    {{ editId() ? 'Enregistrer' : 'Ajouter' }}
+  </button>
+</form>

@@ -1,10 +1,11 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { MediaService } from '../../services/media.service';
 import { MediaCard } from '../../components/media-card/media-card';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-media-list',
-  imports: [MediaCard],
+  imports: [MediaCard, RouterLink],
   templateUrl: './media-list.html',
   styleUrl: './media-list.css',
 })
