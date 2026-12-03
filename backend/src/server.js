@@ -5,7 +5,8 @@ import mediaRouter from './routes/media.js';
 import reviewsRouter from './routes/reviews.js';
 import swaggerUi from 'swagger-ui-express';
 import swaggerSpec from './swagger.js';
-import { seedIfEmpty } from './seed.js';
+import { seedIfEmpty, seedUsersIfEmpty } from './seed.js';
+import authRouter from './routes/auth.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -23,6 +24,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/api/auth', authRouter);
 app.use('/api/media', mediaRouter);
 app.use('/api/reviews', reviewsRouter);
 
@@ -33,6 +35,7 @@ app.use((err, req, res, next) => {
 
 initDb()
   .then(() => seedIfEmpty())
+  .then(() => seedUsersIfEmpty())
   .then(() => {
     app.listen(PORT, () => {
       console.log(`API démarrée sur http://localhost:${PORT}`);

@@ -1,4 +1,5 @@
 import pool from './db.js';
+import bcrypt from 'bcryptjs';
 
 // [title, type, genre, year, synopsis, status]
 const DEMO_MEDIA = [
@@ -41,4 +42,24 @@ export async function seedIfEmpty() {
   }
 
   console.log('Demo data inserted');
+}
+
+// [username, password, role]
+const DEMO_USERS = [
+  ['admin', 'admin123', 'admin'],
+  ['user', 'user123', 'user'],
+];
+
+export async function seedUsersIfEmpty() {
+  const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM users');
+  if (rows[0].count > 0) return;
+
+  for (const [username, password, role] of DEMO_USERS) {
+    const hash = await bcrypt.hash(password, 10);
+    await pool.query(
+      'INSERT INTO users (username, password_hash, role) VALUES ($1, $2, $3)',
+      [username, hash, role]
+    );
+  }
+  console.log('Demo users inserted');
 }
