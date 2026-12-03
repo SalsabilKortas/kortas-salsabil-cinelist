@@ -1,30 +1,52 @@
-<a routerLink="/media">← Retour à la liste</a>
+<a routerLink="/media" class="back">← Back to my list</a>
 
 @if (error(); as message) {
   <p class="error">{{ message }}</p>
 }
 
 @if (media(); as m) {
-  <h2>{{ m.title }}</h2>
-  <a [routerLink]="['/media', m.id, 'edit']">Modifier</a>
-  <p>{{ m.type === 'movie' ? 'Film' : 'Série' }} · {{ m.genre ?? '—' }} · {{ m.year ?? '—' }} · {{ m.status }}</p>
-  <p>{{ m.synopsis ?? 'Pas de synopsis.' }}</p>
-
-  <h3>Avis ({{ reviews().length }})</h3>
-  @if (average(); as avg) {
-    <p>Moyenne : {{ avg | number: '1.1-1' }}/10</p>
-  }
-
-  @for (r of reviews(); track r.id) {
-    <div class="review">
-      <strong>{{ r.author }}</strong> · {{ r.rating | rating }}
-      <small>· {{ r.createdAt | date: 'dd/MM/yyyy' }}</small>
-      <p>{{ r.comment ?? '' }}</p>
-      <button type="button" (click)="onDeleteReview(r.id)">Supprimer</button>
+  <section class="hero">
+    <div class="poster" [class.series]="m.type === 'series'">
+      <span>{{ m.title.charAt(0) }}</span>
     </div>
-  } @empty {
-    <p>Aucun avis pour l'instant.</p>
-  }
 
-  <app-review-form [mediaId]="m.id" (added)="onReviewAdded($event)" />
+    <div class="info">
+      <p class="type">{{ m.type === 'movie' ? 'Movie' : 'Series' }}</p>
+      <h1>{{ m.title }}</h1>
+      <p class="muted">{{ m.genre ?? 'Unknown genre' }} · {{ m.year ?? '—' }}</p>
+      <span class="badge badge-{{ m.status }}">{{ m.status | mediaStatus }}</span>
+
+      @if (average(); as avg) {
+        <p class="average">
+          <strong>{{ avg | number: '1.1-1' }}</strong>/10
+          <span class="muted">· {{ reviews().length }} review(s)</span>
+        </p>
+      }
+
+      <p class="synopsis">{{ m.synopsis ?? 'No synopsis available.' }}</p>
+      <a class="btn" [routerLink]="['/media', m.id, 'edit']">Edit</a>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <h2>Reviews ({{ reviews().length }})</h2>
+
+    @for (r of reviews(); track r.id) {
+      <article class="review">
+        <div class="review-header">
+          <strong>{{ r.author }}</strong>
+          <span class="stars">{{ r.rating | rating }}</span>
+        </div>
+        <p class="muted small">{{ r.createdAt | date: 'MMM d, y' }}</p>
+        @if (r.comment) {
+          <p>{{ r.comment }}</p>
+        }
+        <button type="button" class="btn btn-danger btn-sm" (click)="onDeleteReview(r.id)">Delete</button>
+      </article>
+    } @empty {
+      <p class="muted">No reviews yet. Be the first to share your opinion!</p>
+    }
+
+    <app-review-form [mediaId]="m.id" (added)="onReviewAdded($event)" />
+  </section>
 }

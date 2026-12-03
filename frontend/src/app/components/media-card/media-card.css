@@ -1,4 +1,30 @@
-.card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; background: #fff; }
-.card h3 { margin: 0 0 .5rem; }
-.status { font-size: .85rem; color: #666; }
-.actions { display: flex; gap: 1rem; align-items: center; }
+.card {
+  display: flex; flex-direction: column; height: 100%;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: transform .15s, border-color .15s;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+.poster {
+  position: relative; height: 140px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #3a1c71, #d76d77 60%, #ffaf7b);
+}
+.poster.series { background: linear-gradient(135deg, #0f2027, #2c5364 60%, #4ca1af); }
+.poster:hover { text-decoration: none; }
+.initial { font-size: 3.5rem; font-weight: 800; color: rgba(255, 255, 255, .9); }
+.type {
+  position: absolute; top: .6rem; left: .6rem;
+  background: rgba(0, 0, 0, .55); color: #fff;
+  font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+  padding: .2rem .5rem; border-radius: 6px;
+}
+
+.body { padding: 1rem 1rem .5rem; flex: 1; }
+.body h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.body h3 a { color: var(--text); }
+.meta { margin: 0 0 .6rem; color: var(--muted); font-size: .9rem; }
+
+.actions { display: flex; gap: .5rem; padding: .75rem 1rem 1rem; }
+.actions .btn { flex: 1; padding: .45rem; font-size: .9rem; }

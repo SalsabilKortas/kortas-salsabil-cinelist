@@ -54,7 +54,7 @@ export class ReviewForm {
           this.submitting.set(false);
         },
         error: () => {
-          this.serverError.set("Impossible d'ajouter l'avis");
+          this.serverError.set("Could not post your review");
           this.submitting.set(false);
         },
       });

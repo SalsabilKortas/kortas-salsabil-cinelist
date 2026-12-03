@@ -1,8 +1,13 @@
-<h2>Mes films et séries ({{ mediaService.count() }})</h2>
-<a routerLink="/media/new">+ Ajouter un média</a>
+<section class="page-header">
+  <div>
+    <h1>My watchlist</h1>
+    <p class="muted">{{ mediaService.count() }} title(s) in your collection</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/media/new">+ Add a title</a>
+</section>
 
 @if (mediaService.loading()) {
-  <p>Chargement...</p>
+  <p class="muted">Loading...</p>
 }
 @if (mediaService.error(); as message) {
   <p class="error">{{ message }}</p>
@@ -12,6 +17,6 @@
   @for (m of mediaService.media(); track m.id) {
     <app-media-card [media]="m" (remove)="onRemove($event)" />
   } @empty {
-    <p>Aucun média pour l'instant.</p>
+    <div class="empty">No titles yet. Start by adding your first movie or series!</div>
   }
 </div>

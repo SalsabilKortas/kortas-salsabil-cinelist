@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Media } from '../../models/media.model';
+import { MediaStatusPipe } from '../../pipes/media-status.pipe';
 
 @Component({
   selector: 'app-media-card',
-  imports: [RouterLink],
+  imports: [RouterLink, MediaStatusPipe],
   templateUrl: './media-card.html',
   styleUrl: './media-card.css',
 })

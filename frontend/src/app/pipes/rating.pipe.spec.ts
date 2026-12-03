@@ -12,6 +12,6 @@ describe('RatingPipe', () => {
   });
 
   it('should handle a missing rating', () => {
-    expect(pipe.transform(null)).toBe('Pas de note');
+    expect(pipe.transform(null)).toBe('No rating');
   });
 });

@@ -1,58 +1,66 @@
-<a routerLink="/media">← Retour à la liste</a>
-<h2>{{ editId() ? 'Modifier le média' : 'Ajouter un média' }}</h2>
+<a routerLink="/media" class="back">← Back to my list</a>
 
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
-  <label>
-    Titre *
-    <input type="text" formControlName="title" />
-  </label>
-  @if (form.controls.title.touched && form.controls.title.hasError('required')) {
-    <p class="error">Le titre est obligatoire.</p>
-  }
-  @if (form.controls.title.hasError('maxlength')) {
-    <p class="error">200 caractères maximum.</p>
-  }
+<div class="form-card">
+  <h1>{{ editId() ? 'Edit title' : 'Add a title' }}</h1>
 
-  <label>
-    Type *
-    <select formControlName="type">
-      <option value="movie">Film</option>
-      <option value="series">Série</option>
-    </select>
-  </label>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label for="title">Title *</label>
+      <input id="title" type="text" formControlName="title" placeholder="e.g. Inception" />
+      @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+        <p class="error">Title is required.</p>
+      }
+      @if (form.controls.title.hasError('maxlength')) {
+        <p class="error">200 characters maximum.</p>
+      }
+    </div>
 
-  <label>
-    Genre
-    <input type="text" formControlName="genre" />
-  </label>
+    <div class="row">
+      <div class="field">
+        <label for="type">Type *</label>
+        <select id="type" formControlName="type">
+          <option value="movie">Movie</option>
+          <option value="series">Series</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="year">Year</label>
+        <input id="year" type="number" formControlName="year" placeholder="e.g. 2010" />
+        @if (form.controls.year.hasError('invalidYear')) {
+          <p class="error">Year must be between 1888 and {{ currentYear }}.</p>
+        }
+      </div>
+    </div>
 
-  <label>
-    Année
-    <input type="number" formControlName="year" />
-  </label>
-  @if (form.controls.year.hasError('invalidYear')) {
-    <p class="error">L'année doit être comprise entre 1888 et {{ currentYear }}.</p>
-  }
+    <div class="row">
+      <div class="field">
+        <label for="genre">Genre</label>
+        <input id="genre" type="text" formControlName="genre" placeholder="e.g. Science fiction" />
+      </div>
+      <div class="field">
+        <label for="status">Status *</label>
+        <select id="status" formControlName="status">
+          <option value="to_watch">To watch</option>
+          <option value="watching">Watching</option>
+          <option value="watched">Watched</option>
+        </select>
+      </div>
+    </div>
 
-  <label>
-    Synopsis
-    <textarea formControlName="synopsis" rows="4"></textarea>
-  </label>
+    <div class="field">
+      <label for="synopsis">Synopsis</label>
+      <textarea id="synopsis" formControlName="synopsis" rows="4"></textarea>
+    </div>
 
-  <label>
-    Statut *
-    <select formControlName="status">
-      <option value="to_watch">À voir</option>
-      <option value="watching">En cours</option>
-      <option value="watched">Vu</option>
-    </select>
-  </label>
+    @if (serverError(); as message) {
+      <p class="error">{{ message }}</p>
+    }
 
-  @if (serverError(); as message) {
-    <p class="error">{{ message }}</p>
-  }
-
-  <button type="submit" [disabled]="submitting()">
-    {{ editId() ? 'Enregistrer' : 'Ajouter' }}
-  </button>
-</form>
+    <div class="form-actions">
+      <a class="btn" [routerLink]="editId() ? ['/media', editId()] : ['/media']">Cancel</a>
+      <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+        {{ editId() ? 'Save changes' : 'Add title' }}
+      </button>
+    </div>
+  </form>
+</div>

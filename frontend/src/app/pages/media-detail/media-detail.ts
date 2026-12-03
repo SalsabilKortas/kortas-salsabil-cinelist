@@ -7,10 +7,11 @@ import { Media } from '../../models/media.model';
 import { Review } from '../../models/review.model';
 import { RatingPipe } from '../../pipes/rating.pipe';
 import { ReviewForm } from '../../components/review-form/review-form';
+import { MediaStatusPipe } from '../../pipes/media-status.pipe';
 
 @Component({
   selector: 'app-media-detail',
-  imports: [RouterLink, DatePipe, DecimalPipe, RatingPipe, ReviewForm],
+  imports: [RouterLink, DatePipe, DecimalPipe, RatingPipe, ReviewForm, MediaStatusPipe],
   templateUrl: './media-detail.html',
   styleUrl: './media-detail.css',
 })
@@ -34,7 +35,7 @@ export class MediaDetail implements OnInit {
 
     this.mediaService.getById(id).subscribe({
       next: (m) => this.media.set(m),
-      error: () => this.error.set('Média introuvable'),
+      error: () => this.error.set('Title not found'),
     });
 
     this.reviewService.getByMedia(id).subscribe({
@@ -43,7 +44,7 @@ export class MediaDetail implements OnInit {
   }
 
   onDeleteReview(id: number): void {
-    if (!confirm('Supprimer cet avis ?')) return;
+    if (!confirm('Delete this review?')) return;
     this.reviewService.delete(id).subscribe({
       next: () => this.reviews.update((list) => list.filter((r) => r.id !== id)),
     });

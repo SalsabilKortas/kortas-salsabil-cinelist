@@ -17,9 +17,9 @@ export class MediaList implements OnInit {
   }
 
   onRemove(id: number): void {
-    if (!confirm('Supprimer ce média et ses avis ?')) return;
+    if (!confirm('Delete this title and all its reviews?')) return;
     this.mediaService.delete(id).subscribe({
-      error: () => this.mediaService.error.set('Suppression impossible'),
+      error: () => this.mediaService.error.set('Could not delete this title'),
     });
   }
 }

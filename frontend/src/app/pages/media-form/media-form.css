@@ -1,5 +1,16 @@
-form { display: flex; flex-direction: column; gap: .75rem; max-width: 500px; }
-label { display: flex; flex-direction: column; gap: .25rem; font-weight: bold; }
-input, select, textarea { padding: .5rem; font: inherit; font-weight: normal; }
-.error { color: #c00; margin: 0; font-size: .9rem; }
-button { padding: .6rem; cursor: pointer; }
+.back { display: inline-block; margin-bottom: 1.5rem; color: var(--muted); font-weight: 600; }
+.form-card {
+  max-width: 640px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem;
+}
+.form-card h1 { margin-top: 0; }
+form { display: flex; flex-direction: column; gap: 1.1rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { display: flex; flex-direction: column; gap: .35rem; }
+label { font-weight: 600; font-size: .9rem; }
+.error { margin: 0; font-size: .85rem; }
+.form-actions { display: flex; justify-content: flex-end; gap: .75rem; margin-top: .5rem; }
+
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr; }
+}
