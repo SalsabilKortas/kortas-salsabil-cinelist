@@ -1,7 +1,14 @@
 <header class="header">
-  <a routerLink="/media" class="logo">🎬 CineList</a>
+  <div class="header-inner">
+    <a routerLink="/media" class="logo">🎬 Cine<span>List</span></a>
+    <nav>
+      <a routerLink="/media" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">My list</a>
+    </nav>
+  </div>
 </header>
 
 <main class="container">
   <router-outlet />
 </main>
+
+<footer class="footer">CineList · Track your movies and series</footer>

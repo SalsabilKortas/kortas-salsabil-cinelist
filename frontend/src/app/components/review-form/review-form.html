@@ -1,36 +1,39 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
-  <h3>Donner mon avis</h3>
+<form class="review-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h3>Write a review</h3>
 
-  <label>
-    Nom *
-    <input type="text" formControlName="author" />
-  </label>
-  @if (form.controls.author.touched && form.controls.author.hasError('required')) {
-    <p class="error">Le nom est obligatoire.</p>
-  }
+  <div class="row">
+    <div class="field">
+      <label for="author">Your name *</label>
+      <input id="author" type="text" formControlName="author" />
+      @if (form.controls.author.touched && form.controls.author.hasError('required')) {
+        <p class="error">Name is required.</p>
+      }
+    </div>
+    <div class="field">
+      <label for="rating">Rating (1–10) *</label>
+      <input id="rating" type="number" min="1" max="10" formControlName="rating" />
+      @if (form.controls.rating.touched && form.controls.rating.hasError('required')) {
+        <p class="error">Rating is required.</p>
+      }
+      @if (form.controls.rating.hasError('min') || form.controls.rating.hasError('max')) {
+        <p class="error">Rating must be between 1 and 10.</p>
+      }
+      @if (form.controls.rating.hasError('pattern')) {
+        <p class="error">Rating must be a whole number.</p>
+      }
+    </div>
+  </div>
 
-  <label>
-    Note sur 10 *
-    <input type="number" min="1" max="10" formControlName="rating" />
-  </label>
-  @if (form.controls.rating.touched && form.controls.rating.hasError('required')) {
-    <p class="error">La note est obligatoire.</p>
-  }
-  @if (form.controls.rating.hasError('min') || form.controls.rating.hasError('max')) {
-    <p class="error">La note doit être entre 1 et 10.</p>
-  }
-  @if (form.controls.rating.hasError('pattern')) {
-    <p class="error">La note doit être un nombre entier.</p>
-  }
-
-  <label>
-    Commentaire
-    <textarea formControlName="comment" rows="3"></textarea>
-  </label>
+  <div class="field">
+    <label for="comment">Comment</label>
+    <textarea id="comment" formControlName="comment" rows="3" placeholder="What did you think?"></textarea>
+  </div>
 
   @if (serverError(); as message) {
     <p class="error">{{ message }}</p>
   }
 
-  <button type="submit" [disabled]="submitting()">Publier</button>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary" [disabled]="submitting()">Post review</button>
+  </div>
 </form>

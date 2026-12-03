@@ -25,7 +25,7 @@ export class MediaService {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Impossible de charger les médias');
+        this.error.set('Could not load titles');
         this.loading.set(false);
       },
     });

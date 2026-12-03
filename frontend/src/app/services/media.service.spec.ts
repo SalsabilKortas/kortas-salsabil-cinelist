@@ -43,7 +43,7 @@ describe('MediaService', () => {
       .expectOne(`${API_URL}/media`)
       .flush('Error', { status: 500, statusText: 'Server Error' });
 
-    expect(service.error()).toBe('Impossible de charger les médias');
+    expect(service.error()).toBe('Could not load titles');
     expect(service.media()).toEqual([]);
   });
 

@@ -47,7 +47,7 @@ export class MediaForm implements OnInit {
           synopsis: m.synopsis ?? '',
           status: m.status,
         }),
-      error: () => this.serverError.set('Média introuvable'),
+      error: () => this.serverError.set('Title not found'),
     });
   }
 
@@ -75,7 +75,7 @@ export class MediaForm implements OnInit {
     request$.subscribe({
       next: (saved) => this.router.navigate(['/media', saved.id]),
       error: () => {
-        this.serverError.set('Enregistrement impossible');
+        this.serverError.set('Could not save this title');
         this.submitting.set(false);
       },
     });

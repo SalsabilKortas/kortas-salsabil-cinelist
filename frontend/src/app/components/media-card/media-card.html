@@ -1,9 +1,17 @@
 <article class="card">
-  <h3>{{ media.title }}</h3>
-  <p>{{ media.type === 'movie' ? 'Film' : 'Série' }} · {{ media.genre ?? '—' }} · {{ media.year ?? '—' }}</p>
-  <p class="status">{{ media.status }}</p>
+  <a class="poster" [class.series]="media.type === 'series'" [routerLink]="['/media', media.id]">
+    <span class="initial">{{ media.title.charAt(0) }}</span>
+    <span class="type">{{ media.type === 'movie' ? 'Movie' : 'Series' }}</span>
+  </a>
+
+  <div class="body">
+    <h3><a [routerLink]="['/media', media.id]">{{ media.title }}</a></h3>
+    <p class="meta">{{ media.genre ?? 'Unknown genre' }} · {{ media.year ?? '—' }}</p>
+    <span class="badge badge-{{ media.status }}">{{ media.status | mediaStatus }}</span>
+  </div>
+
   <div class="actions">
-    <a [routerLink]="['/media', media.id]">Détails</a>
-    <button type="button" (click)="onRemove()">Supprimer</button>
+    <a class="btn" [routerLink]="['/media', media.id]">Details</a>
+    <button type="button" class="btn btn-danger" (click)="onRemove()">Delete</button>
   </div>
 </article>

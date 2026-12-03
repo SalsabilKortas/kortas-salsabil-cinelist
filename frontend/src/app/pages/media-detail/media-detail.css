@@ -1,2 +1,33 @@
-.review { border-bottom: 1px solid #ddd; padding: .75rem 0; }
-.error { color: #c00; }
+.back { display: inline-block; margin-bottom: 1.5rem; color: var(--muted); font-weight: 600; }
+
+.hero { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: start; margin-bottom: 2.5rem; }
+.poster {
+  aspect-ratio: 2 / 3; border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #3a1c71, #d76d77 60%, #ffaf7b);
+}
+.poster.series { background: linear-gradient(135deg, #0f2027, #2c5364 60%, #4ca1af); }
+.poster span { font-size: 5rem; font-weight: 800; color: rgba(255, 255, 255, .9); }
+
+.type { margin: 0; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; color: var(--accent); }
+.info h1 { margin: .25rem 0; font-size: 2.2rem; }
+.info .muted { margin: 0 0 .75rem; }
+.average { font-size: 1.1rem; margin: .75rem 0 0; }
+.average strong { font-size: 1.8rem; color: var(--accent); }
+.synopsis { margin: 1rem 0 1.25rem; max-width: 60ch; }
+
+.reviews h2 { border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
+.review {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1rem;
+}
+.review-header { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.stars { color: var(--accent); font-weight: 600; }
+.small { font-size: .85rem; margin: .1rem 0 .5rem; }
+.review p { margin: .25rem 0 .75rem; }
+.btn-sm { padding: .3rem .7rem; font-size: .85rem; }
+
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .poster { max-width: 200px; }
+}
