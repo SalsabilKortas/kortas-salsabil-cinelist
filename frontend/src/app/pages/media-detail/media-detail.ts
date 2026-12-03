@@ -6,10 +6,11 @@ import { ReviewService } from '../../services/review.service';
 import { Media } from '../../models/media.model';
 import { Review } from '../../models/review.model';
 import { RatingPipe } from '../../pipes/rating.pipe';
+import { ReviewForm } from '../../components/review-form/review-form';
 
 @Component({
   selector: 'app-media-detail',
-  imports: [RouterLink, DatePipe, DecimalPipe, RatingPipe],
+  imports: [RouterLink, DatePipe, DecimalPipe, RatingPipe, ReviewForm],
   templateUrl: './media-detail.html',
   styleUrl: './media-detail.css',
 })
@@ -46,5 +47,9 @@ export class MediaDetail implements OnInit {
     this.reviewService.delete(id).subscribe({
       next: () => this.reviews.update((list) => list.filter((r) => r.id !== id)),
     });
+  }
+
+  onReviewAdded(review: Review): void {
+  this.reviews.update((list) => [...list, review]);
   }
 }

@@ -25,4 +25,6 @@
   } @empty {
     <p>Aucun avis pour l'instant.</p>
   }
+
+  <app-review-form [mediaId]="m.id" (added)="onReviewAdded($event)" />
 }
