@@ -3,13 +3,42 @@ services:
     image: postgres:17
     container_name: cinelist-db
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:-cinelist}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cinelist_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-cinelist}
     ports:
       - "5432:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cinelist} -d ${POSTGRES_DB:-cinelist}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    container_name: cinelist-api
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-cinelist}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cinelist_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-cinelist}
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: cinelist-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
 
 volumes:
   db-data:
