@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import pool from '../db.js';
+import { requireAuth, requireRole } from '../middleware/auth.js';
 
 function toReview(row) {
   return {
@@ -158,6 +159,8 @@ router.get('/:id/reviews', async (req, res, next) => {
  *   post:
  *     tags: [Media]
  *     summary: Crée un média
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -177,9 +180,13 @@ router.get('/:id/reviews', async (req, res, next) => {
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/Error'
+ *       401:
+ *         description: Non authentifié (token manquant ou invalide)
+ *       403:
+ *         description: Accès refusé (rôle admin requis)
  */
 // POST /api/media : création
-router.post('/', async (req, res, next) => {
+router.post('/', requireAuth, requireRole('admin'), async (req, res, next) => {
   const errors = validateMedia(req.body);
   if (errors.length > 0) return res.status(400).json({ errors });
 
@@ -203,6 +210,8 @@ router.post('/', async (req, res, next) => {
  *   put:
  *     tags: [Media]
  *     summary: Modifie un média
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -226,9 +235,13 @@ router.post('/', async (req, res, next) => {
  *         description: Données ou identifiant invalides
  *       404:
  *         description: Média introuvable
+ *       401:
+ *         description: Non authentifié (token manquant ou invalide)
+ *       403:
+ *         description: Accès refusé (rôle admin requis)
  */
 // PUT /api/media/:id : modification
-router.put('/:id', async (req, res, next) => {
+router.put('/:id', requireAuth, requireRole('admin'), async (req, res, next) => {
   const id = parseId(req.params.id);
   if (!id) return res.status(400).json({ message: 'Invalid id' });
 
@@ -259,6 +272,8 @@ router.put('/:id', async (req, res, next) => {
  *   delete:
  *     tags: [Media]
  *     summary: Supprime un média (et ses avis)
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -272,9 +287,13 @@ router.put('/:id', async (req, res, next) => {
  *         description: Identifiant invalide
  *       404:
  *         description: Média introuvable
+ *       401:
+ *         description: Non authentifié (token manquant ou invalide)
+ *       403:
+ *         description: Accès refusé (rôle admin requis)
  */
 // DELETE /api/media/:id : suppression
-router.delete('/:id', async (req, res, next) => {
+router.delete('/:id', requireAuth, requireRole('admin'), async (req, res, next) => {
   const id = parseId(req.params.id);
   if (!id) return res.status(400).json({ message: 'Invalid id' });
   try {

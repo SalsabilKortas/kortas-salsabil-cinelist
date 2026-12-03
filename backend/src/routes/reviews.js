@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import pool from '../db.js';
+import { requireAuth, requireRole } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -110,6 +111,8 @@ router.get('/:id', async (req, res, next) => {
  *   post:
  *     tags: [Reviews]
  *     summary: Crée un avis
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -131,9 +134,11 @@ router.get('/:id', async (req, res, next) => {
  *               $ref: '#/components/schemas/Error'
  *       404:
  *         description: Média introuvable
+ *       401:
+ *         description: Non authentifié (token manquant ou invalide)
  */
 // POST /api/reviews : création
-router.post('/', async (req, res, next) => {
+router.post('/', requireAuth, async (req, res, next) => {
   const errors = validateReview(req.body);
   if (errors.length > 0) return res.status(400).json({ errors });
 
@@ -160,6 +165,8 @@ router.post('/', async (req, res, next) => {
  *   put:
  *     tags: [Reviews]
  *     summary: Modifie un avis
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -183,9 +190,13 @@ router.post('/', async (req, res, next) => {
  *         description: Données ou identifiant invalides
  *       404:
  *         description: Avis ou média introuvable
+ *       401:
+ *         description: Non authentifié (token manquant ou invalide)
+ *       403:
+ *         description: Accès refusé (rôle admin requis)
  */
 // PUT /api/reviews/:id : modification
-router.put('/:id', async (req, res, next) => {
+router.put('/:id', requireAuth, requireRole('admin'), async (req, res, next) => {
   const id = parseId(req.params.id);
   if (!id) return res.status(400).json({ message: 'Invalid id' });
 
@@ -219,6 +230,8 @@ router.put('/:id', async (req, res, next) => {
  *   delete:
  *     tags: [Reviews]
  *     summary: Supprime un avis
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -232,9 +245,13 @@ router.put('/:id', async (req, res, next) => {
  *         description: Identifiant invalide
  *       404:
  *         description: Avis introuvable
+ *       401:
+ *         description: Non authentifié (token manquant ou invalide)
+ *       403:
+ *         description: Accès refusé (rôle admin requis)
  */
 // DELETE /api/reviews/:id : suppression
-router.delete('/:id', async (req, res, next) => {
+router.delete('/:id', requireAuth, requireRole('admin'), async (req, res, next) => {
   const id = parseId(req.params.id);
   if (!id) return res.status(400).json({ message: 'Invalid id' });
   try {
