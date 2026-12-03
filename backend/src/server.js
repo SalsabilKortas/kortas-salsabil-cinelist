@@ -5,6 +5,7 @@ import mediaRouter from './routes/media.js';
 import reviewsRouter from './routes/reviews.js';
 import swaggerUi from 'swagger-ui-express';
 import swaggerSpec from './swagger.js';
+import { seedIfEmpty } from './seed.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -31,6 +32,7 @@ app.use((err, req, res, next) => {
 });
 
 initDb()
+  .then(() => seedIfEmpty())
   .then(() => {
     app.listen(PORT, () => {
       console.log(`API démarrée sur http://localhost:${PORT}`);
