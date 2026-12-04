@@ -11,6 +11,7 @@ import { MediaStatusPipe } from '../../pipes/media-status.pipe';
 })
 export class MediaCard {
   @Input({ required: true }) media!: Media;
+  @Input() canDelete = false;
   @Output() remove = new EventEmitter<number>();
 
   onRemove(): void {

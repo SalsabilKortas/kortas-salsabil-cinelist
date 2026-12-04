@@ -8,6 +8,7 @@ import { Review } from '../../models/review.model';
 import { RatingPipe } from '../../pipes/rating.pipe';
 import { ReviewForm } from '../../components/review-form/review-form';
 import { MediaStatusPipe } from '../../pipes/media-status.pipe';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-media-detail',
@@ -19,6 +20,7 @@ export class MediaDetail implements OnInit {
   private route = inject(ActivatedRoute);
   private mediaService = inject(MediaService);
   private reviewService = inject(ReviewService);
+  protected auth = inject(AuthService);
 
   protected media = signal<Media | null>(null);
   protected reviews = signal<Review[]>([]);

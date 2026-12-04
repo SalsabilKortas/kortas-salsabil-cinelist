@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output, inject, signal } from '@angular
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ReviewService } from '../../services/review.service';
 import { Review } from '../../models/review.model';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-review-form',
@@ -12,6 +13,7 @@ import { Review } from '../../models/review.model';
 export class ReviewForm {
   private fb = inject(NonNullableFormBuilder);
   private reviewService = inject(ReviewService);
+  private auth = inject(AuthService);
 
   @Input({ required: true }) mediaId!: number;
   @Output() added = new EventEmitter<Review>();
@@ -20,7 +22,7 @@ export class ReviewForm {
   protected serverError = signal<string | null>(null);
 
   protected form = this.fb.group({
-    author: ['', [Validators.required, Validators.maxLength(100)]],
+    author: [this.auth.user()?.username ?? '', [Validators.required, Validators.maxLength(100)]],
     rating: this.fb.control<number | null>(null, [
       Validators.required,
       Validators.min(1),

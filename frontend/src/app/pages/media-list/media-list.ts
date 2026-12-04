@@ -2,6 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { MediaService } from '../../services/media.service';
 import { MediaCard } from '../../components/media-card/media-card';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-media-list',
@@ -11,6 +12,7 @@ import { RouterLink } from '@angular/router';
 })
 export class MediaList implements OnInit {
   protected mediaService = inject(MediaService);
+  protected auth = inject(AuthService);
 
   ngOnInit(): void {
     this.mediaService.loadAll();

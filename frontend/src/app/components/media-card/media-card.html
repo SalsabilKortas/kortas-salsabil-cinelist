@@ -12,6 +12,7 @@
 
   <div class="actions">
     <a class="btn" [routerLink]="['/media', media.id]">Details</a>
-    <button type="button" class="btn btn-danger" (click)="onRemove()">Delete</button>
-  </div>
+    @if (canDelete) {
+      <button type="button" class="btn btn-danger" (click)="onRemove()">Delete</button>
+    }  </div>
 </article>
