@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MediaService } from '../../services/media.service';
-import { MediaInput, MediaStatus, MediaType } from '../../models/media.model';
+import { MediaInput, MediaType } from '../../models/media.model';
 import { validYear } from '../../validators/year.validator';
 
 @Component({
@@ -28,7 +28,6 @@ export class MediaForm implements OnInit {
     genre: [''],
     year: this.fb.control<number | null>(null, validYear()),
     synopsis: [''],
-    status: this.fb.control<MediaStatus>('to_watch', Validators.required),
   });
 
   ngOnInit(): void {
@@ -45,7 +44,6 @@ export class MediaForm implements OnInit {
           genre: m.genre ?? '',
           year: m.year,
           synopsis: m.synopsis ?? '',
-          status: m.status,
         }),
       error: () => this.serverError.set('Title not found'),
     });
@@ -64,7 +62,6 @@ export class MediaForm implements OnInit {
       genre: v.genre.trim() || null,
       year: v.year ? Number(v.year) : null,
       synopsis: v.synopsis.trim() || null,
-      status: v.status,
     };
 
     const id = this.editId();

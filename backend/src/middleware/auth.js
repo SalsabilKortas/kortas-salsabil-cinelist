@@ -33,3 +33,16 @@ export function requireRole(role) {
     next();
   };
 }
+
+// Lit le token s'il existe, sans bloquer les visiteurs non connectés
+export function optionalAuth(req, res, next) {
+  const [scheme, token] = (req.headers.authorization || '').split(' ');
+  if (scheme === 'Bearer' && token) {
+    try {
+      req.user = jwt.verify(token, getSecret());
+    } catch {
+      // token invalide : on continue comme visiteur
+    }
+  }
+  next();
+}

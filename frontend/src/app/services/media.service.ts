@@ -2,7 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { API_URL } from '../config';
-import { Media, MediaInput } from '../models/media.model';
+import { Media, MediaInput, MediaStatus } from '../models/media.model';
 
 @Injectable({ providedIn: 'root' })
 export class MediaService {
@@ -37,14 +37,16 @@ export class MediaService {
 
   create(input: MediaInput): Observable<Media> {
     return this.http.post<Media>(this.url, input).pipe(
-      tap((created) => this._media.update((list) => [...list, created]))
+      tap((created) => this._media.update((list) => [...list, { ...created, status: null }]))
     );
   }
 
   update(id: number, input: MediaInput): Observable<Media> {
     return this.http.put<Media>(`${this.url}/${id}`, input).pipe(
       tap((updated) =>
-        this._media.update((list) => list.map((m) => (m.id === id ? updated : m)))
+        this._media.update((list) =>
+          list.map((m) => (m.id === id ? { ...updated, status: m.status } : m))
+        )
       )
     );
   }
@@ -52,6 +54,18 @@ export class MediaService {
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`).pipe(
       tap(() => this._media.update((list) => list.filter((m) => m.id !== id)))
+    );
+  }
+
+  setStatus(id: number, status: MediaStatus): Observable<unknown> {
+    return this.http.put(`${this.url}/${id}/status`, { status }).pipe(
+      tap(() => this._media.update((list) => list.map((m) => (m.id === id ? { ...m, status } : m))))
+    );
+  }
+
+  clearStatus(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}/status`).pipe(
+      tap(() => this._media.update((list) => list.map((m) => (m.id === id ? { ...m, status: null } : m))))
     );
   }
 }
