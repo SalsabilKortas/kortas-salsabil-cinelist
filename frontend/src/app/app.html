@@ -3,6 +3,12 @@
     <a routerLink="/media" class="logo">🎬 Cine<span>List</span></a>
     <nav>
       <a routerLink="/media" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">My list</a>
+      @if (auth.user(); as user) {
+        <span class="user">{{ user.username }} · {{ user.role }}</span>
+        <button type="button" class="link-button" (click)="auth.logout()">Log out</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active">Log in</a>
+      }
     </nav>
   </div>
 </header>
@@ -10,5 +16,12 @@
 <main class="container">
   <router-outlet />
 </main>
+
+@if (notifications.message(); as message) {
+  <div class="toast" role="alert">
+    <span>{{ message }}</span>
+    <button type="button" (click)="notifications.clear()" aria-label="Close">✕</button>
+  </div>
+}
 
 <footer class="footer">CineList · Track your movies and series</footer>

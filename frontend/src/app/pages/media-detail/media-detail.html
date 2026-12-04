@@ -24,7 +24,9 @@
       }
 
       <p class="synopsis">{{ m.synopsis ?? 'No synopsis available.' }}</p>
-      <a class="btn" [routerLink]="['/media', m.id, 'edit']">Edit</a>
+      @if (auth.isAdmin()) {
+        <a class="btn" [routerLink]="['/media', m.id, 'edit']">Edit</a>
+      }
     </div>
   </section>
 
@@ -41,12 +43,21 @@
         @if (r.comment) {
           <p>{{ r.comment }}</p>
         }
-        <button type="button" class="btn btn-danger btn-sm" (click)="onDeleteReview(r.id)">Delete</button>
+        @if (auth.isAdmin()) {
+            <button type="button" class="btn btn-danger btn-sm" (click)="onDeleteReview(r.id)">Delete</button>
+        }
       </article>
     } @empty {
       <p class="muted">No reviews yet. Be the first to share your opinion!</p>
     }
 
-    <app-review-form [mediaId]="m.id" (added)="onReviewAdded($event)" />
+    @if (auth.isLoggedIn()) {
+        <app-review-form [mediaId]="m.id" (added)="onReviewAdded($event)" />
+    } @else {
+        <p class="login-hint">
+        <a routerLink="/login" [queryParams]="{ returnUrl: '/media/' + m.id }">Log in</a>
+        to write a review.
+        </p>
+    }
   </section>
 }

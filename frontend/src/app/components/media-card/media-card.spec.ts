@@ -19,6 +19,7 @@ describe('MediaCard', () => {
 
     fixture = TestBed.createComponent(MediaCard);
     fixture.componentRef.setInput('media', media);
+    fixture.componentRef.setInput('canDelete', true);
     fixture.detectChanges();
   });
 
@@ -35,5 +36,10 @@ describe('MediaCard', () => {
     button.click();
 
     expect(emittedId).toBe(5);
+  });
+  it('should hide the delete button when canDelete is false', () => {
+    fixture.componentRef.setInput('canDelete', false);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('button')).toBeNull();
   });
 });

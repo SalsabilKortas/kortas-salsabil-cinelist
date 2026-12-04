@@ -31,3 +31,8 @@
   .hero { grid-template-columns: 1fr; }
   .poster { max-width: 200px; }
 }
+
+.login-hint {
+  margin-top: 2rem; padding: 1.25rem; text-align: center;
+  border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted);
+}
