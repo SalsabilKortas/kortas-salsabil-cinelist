@@ -17,10 +17,13 @@ const options = {
             id: { type: 'integer', example: 1 },
             title: { type: 'string', example: 'Inception' },
             type: { type: 'string', enum: ['movie', 'series'], example: 'movie' },
-            genre: { type: 'string', nullable: true, example: 'Sci-Fi' },
+            genre: { type: 'string', nullable: true, example: 'Science fiction' },
             year: { type: 'integer', nullable: true, example: 2010 },
-            synopsis: { type: 'string', nullable: true },
-            status: { type: 'string', enum: ['to_watch', 'watching', 'watched'], example: 'watched' },
+            synopsis: { type: 'string', nullable: true, example: 'A thief who steals secrets by entering people’s dreams.' },
+            status: {
+              type: 'string', enum: ['to_watch', 'watching', 'watched'], nullable: true,
+              description: "Statut de l'utilisateur connecté (null si non connecté ou non défini)",
+            },
           },
         },
         MediaInput: {
@@ -29,10 +32,9 @@ const options = {
           properties: {
             title: { type: 'string', example: 'Inception' },
             type: { type: 'string', enum: ['movie', 'series'] },
-            genre: { type: 'string', example: 'Sci-Fi' },
+            genre: { type: 'string', example: 'Science fiction' },
             year: { type: 'integer', example: 2010 },
-            synopsis: { type: 'string' },
-            status: { type: 'string', enum: ['to_watch', 'watching', 'watched'] },
+            synopsis: { type: 'string', example: 'A thief who steals secrets by entering people’s dreams.' },
           },
         },
         Review: {

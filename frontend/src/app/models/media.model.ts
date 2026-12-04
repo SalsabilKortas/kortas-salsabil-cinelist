@@ -8,7 +8,7 @@ export interface Media {
   genre: string | null;
   year: number | null;
   synopsis: string | null;
-  status: MediaStatus;
+  status: MediaStatus | null;
 }
 
-export type MediaInput = Omit<Media, 'id'>;
+export type MediaInput = Omit<Media, 'id' | 'status'>;

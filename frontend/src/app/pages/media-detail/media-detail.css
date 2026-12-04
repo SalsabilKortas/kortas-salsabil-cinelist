@@ -16,6 +16,10 @@
 .average strong { font-size: 1.8rem; color: var(--accent); }
 .synopsis { margin: 1rem 0 1.25rem; max-width: 60ch; }
 
+.status-picker { display: flex; align-items: center; gap: .75rem; margin-top: .5rem; }
+.status-picker label { font-weight: 600; font-size: .9rem; }
+.status-picker select { width: auto; }
+
 .reviews h2 { border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
 .review {
   background: var(--surface); border: 1px solid var(--border);
@@ -27,12 +31,12 @@
 .review p { margin: .25rem 0 .75rem; }
 .btn-sm { padding: .3rem .7rem; font-size: .85rem; }
 
-@media (max-width: 640px) {
-  .hero { grid-template-columns: 1fr; }
-  .poster { max-width: 200px; }
-}
-
 .login-hint {
   margin-top: 2rem; padding: 1.25rem; text-align: center;
   border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .poster { max-width: 200px; }
 }

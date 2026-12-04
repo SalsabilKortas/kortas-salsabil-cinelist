@@ -3,16 +3,15 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { MediaService } from '../../services/media.service';
 import { ReviewService } from '../../services/review.service';
-import { Media } from '../../models/media.model';
+import { AuthService } from '../../services/auth.service';
+import { Media, MediaStatus } from '../../models/media.model';
 import { Review } from '../../models/review.model';
 import { RatingPipe } from '../../pipes/rating.pipe';
 import { ReviewForm } from '../../components/review-form/review-form';
-import { MediaStatusPipe } from '../../pipes/media-status.pipe';
-import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-media-detail',
-  imports: [RouterLink, DatePipe, DecimalPipe, RatingPipe, ReviewForm, MediaStatusPipe],
+  imports: [RouterLink, DatePipe, DecimalPipe, RatingPipe, ReviewForm],
   templateUrl: './media-detail.html',
   styleUrl: './media-detail.css',
 })
@@ -53,6 +52,20 @@ export class MediaDetail implements OnInit {
   }
 
   onReviewAdded(review: Review): void {
-  this.reviews.update((list) => [...list, review]);
+    this.reviews.update((list) => [...list, review]);
+  }
+
+  onStatusChange(value: string): void {
+    const m = this.media();
+    if (!m) return;
+
+    const status = value ? (value as MediaStatus) : null;
+    const request$ = status
+      ? this.mediaService.setStatus(m.id, status)
+      : this.mediaService.clearStatus(m.id);
+
+    request$.subscribe({
+      next: () => this.media.set({ ...m, status }),
+    });
   }
 }

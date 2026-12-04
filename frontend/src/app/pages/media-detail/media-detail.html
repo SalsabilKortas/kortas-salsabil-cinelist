@@ -14,7 +14,18 @@
       <p class="type">{{ m.type === 'movie' ? 'Movie' : 'Series' }}</p>
       <h1>{{ m.title }}</h1>
       <p class="muted">{{ m.genre ?? 'Unknown genre' }} · {{ m.year ?? '—' }}</p>
-      <span class="badge badge-{{ m.status }}">{{ m.status | mediaStatus }}</span>
+
+      @if (auth.isLoggedIn()) {
+        <div class="status-picker">
+          <label for="my-status">My status</label>
+          <select id="my-status" (change)="onStatusChange($any($event.target).value)">
+            <option value="" [selected]="!m.status">Not in my list</option>
+            <option value="to_watch" [selected]="m.status === 'to_watch'">To watch</option>
+            <option value="watching" [selected]="m.status === 'watching'">Watching</option>
+            <option value="watched" [selected]="m.status === 'watched'">Watched</option>
+          </select>
+        </div>
+      }
 
       @if (average(); as avg) {
         <p class="average">
@@ -24,6 +35,7 @@
       }
 
       <p class="synopsis">{{ m.synopsis ?? 'No synopsis available.' }}</p>
+
       @if (auth.isAdmin()) {
         <a class="btn" [routerLink]="['/media', m.id, 'edit']">Edit</a>
       }
@@ -44,7 +56,7 @@
           <p>{{ r.comment }}</p>
         }
         @if (auth.isAdmin()) {
-            <button type="button" class="btn btn-danger btn-sm" (click)="onDeleteReview(r.id)">Delete</button>
+          <button type="button" class="btn btn-danger btn-sm" (click)="onDeleteReview(r.id)">Delete</button>
         }
       </article>
     } @empty {
@@ -52,12 +64,12 @@
     }
 
     @if (auth.isLoggedIn()) {
-        <app-review-form [mediaId]="m.id" (added)="onReviewAdded($event)" />
+      <app-review-form [mediaId]="m.id" (added)="onReviewAdded($event)" />
     } @else {
-        <p class="login-hint">
+      <p class="login-hint">
         <a routerLink="/login" [queryParams]="{ returnUrl: '/media/' + m.id }">Log in</a>
         to write a review.
-        </p>
+      </p>
     }
   </section>
 }

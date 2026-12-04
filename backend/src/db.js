@@ -19,9 +19,7 @@ export async function initDb() {
       type VARCHAR(10) NOT NULL CHECK (type IN ('movie', 'series')),
       genre VARCHAR(100),
       year INTEGER,
-      synopsis TEXT,
-      status VARCHAR(10) NOT NULL DEFAULT 'to_watch'
-        CHECK (status IN ('to_watch', 'watching', 'watched'))
+      synopsis TEXT
     );
 
     CREATE TABLE IF NOT EXISTS reviews (
@@ -38,6 +36,15 @@ export async function initDb() {
       username VARCHAR(50) UNIQUE NOT NULL,
       password_hash VARCHAR(100) NOT NULL,
       role VARCHAR(10) NOT NULL DEFAULT 'user' CHECK (role IN ('admin', 'user'))
+    );
+
+    ALTER TABLE media DROP COLUMN IF EXISTS status;
+
+    CREATE TABLE IF NOT EXISTS user_media (
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      media_id INTEGER NOT NULL REFERENCES media(id) ON DELETE CASCADE,
+      status VARCHAR(10) NOT NULL CHECK (status IN ('to_watch', 'watching', 'watched')),
+      PRIMARY KEY (user_id, media_id)
     );
   `);
 }
